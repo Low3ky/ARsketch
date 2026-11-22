@@ -26,8 +26,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5,2 19,2 12,11"/><polygon points="5,22 19,22 12,13"/></svg>
       </button>
       <button id="lock" class="ibtn" type="button" aria-label="화면 잠금" aria-pressed="false">
-        <svg id="iconUnlocked" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="11" rx="2.5"/><path class="shackle" d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg>
-        <svg id="iconLocked" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="4" y="11" width="16" height="11" rx="2.5"/><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="4" y="11" width="16" height="11" rx="2.5"/></svg>
       </button>
       <button id="lineart" class="pill" type="button">to lineart</button>
       <button id="change" class="pill" type="button">img change</button>
@@ -51,8 +50,6 @@
       var valBtn = document.getElementById('opacityVal');
       var valInput = document.getElementById('opacityInput');
       var lockBtn = document.getElementById('lock');
-      var iconLocked = document.getElementById('iconLocked');
-      var iconUnlocked = document.getElementById('iconUnlocked');
 
       var state = { x: 0, y: 0, scale: 1, rot: 0, fx: 1, fy: 1, locked: false };
       var original = null;    // 원본 Image 객체
@@ -84,7 +81,11 @@
           return;
         }
         navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: 'environment' } },
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 }
+          },
           audio: false
         }).then(function (stream) {
           cam.srcObject = stream;
@@ -141,8 +142,6 @@
       lockBtn.addEventListener('click', function () {
         state.locked = !state.locked;
         lockBtn.setAttribute('aria-pressed', state.locked);
-        iconLocked.hidden = !state.locked;
-        iconUnlocked.hidden = state.locked;
         pointers.clear();
         last = null;
       });

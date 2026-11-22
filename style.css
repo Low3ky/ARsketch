@@ -119,11 +119,27 @@ body {
   fill: currentColor;
 }
 
+.ibtn svg {
+  overflow: visible;
+}
+
 .ibtn svg .shackle {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.6;
   stroke-linecap: round;
+  transform-origin: 16px 11px;
+  transition: transform 0.25s ease;
+}
+
+/* 잠금 해제 상태: 자물쇠 고리가 열려 있음 */
+#lock[aria-pressed="false"] .shackle {
+  transform: rotate(35deg);
+}
+
+/* 잠금 상태: 고리가 닫히고 버튼이 푸른색 */
+#lock[aria-pressed="true"] {
+  background: #c7d8f9;
 }
 
 /* 알약 버튼 */
