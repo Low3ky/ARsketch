@@ -1,0 +1,18 @@
+{
+  "name": "AR Sketch - 카메라 트레이싱",
+  "short_name": "AR Sketch",
+  "description": "광고 없이 깔끔한 모바일 AR 카메라 그림 트레이싱 웹앱",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
